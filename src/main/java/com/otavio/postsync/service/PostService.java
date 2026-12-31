@@ -12,27 +12,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Serviço responsável pelas operações relacionadas aos posts.
- *
- * <p>Atua como intermediário entre os controllers, o banco de dados
- * e a API externa utilizada para sincronização dos posts.</p>
- *
- * <p>É responsável por buscar os dados externos, transformá-los em
- * entidades {@link Post} e persistir as informações no banco de dados.</p>
- */
 @Service
 public class PostService {
 
     private final PostRepository postRepository;
     private final RestClient restClient;
 
-    /**
-     * Cria uma instância do serviço com suas dependências.
-     *
-     * @param postRepository repositório responsável pela persistência dos posts
-     * @param restClient cliente HTTP utilizado para comunicação com a API externa
-     */
     public PostService(PostRepository postRepository, RestClient restClient) {
         this.postRepository = postRepository;
         this.restClient = restClient;
@@ -85,22 +70,10 @@ public class PostService {
         return postRepository.saveAll(postsToSave);
     }
 
-    /**
-     * Busca todos os posts armazenados no banco de dados.
-     *
-     * @return lista contendo todos os posts persistidos
-     */
     public List<Post> findAll() {
         return postRepository.findAll();
     }
 
-    /**
-     * Busca um post pelo seu identificador.
-     *
-     * @param id identificador do post
-     * @return {@link Optional} contendo o post quando encontrado,
-     *         ou vazio caso não exista um post com o identificador informado
-     */
     public Optional<Post> findById(Long id) {
         return postRepository.findById(id);
     }
